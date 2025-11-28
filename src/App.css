@@ -1,38 +1,345 @@
-.App {
+/* =====================
+   GLOBAL STYLES
+===================== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8f4ef;
+  color: #333;
+}
+
+/* =====================
+   HEADER
+===================== */
+.header {
   text-align: center;
+  padding: 25px 0;
+  background: #4b2e20;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.header h1 {
+  font-size: 2rem;
+  font-weight: 600;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.header p {
+  font-size: 0.9rem;
+  opacity: 0.8;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* =====================
+   MAIN LAYOUT
+===================== */
+.main {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* =====================
+   PANELS
+===================== */
+.panel {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.products {
+  flex: 2;
+}
+
+.cartSection {
+  flex: 1;
+}
+
+/* =====================
+   SEARCH INPUT
+===================== */
+.searchInput {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 2px solid #d6c8b1;
+  margin-bottom: 15px;
+  transition: 0.2s;
+}
+
+.searchInput:focus {
+  border-color: #b08968;
+  outline: none;
+}
+
+/* =====================
+   PRODUCT GRID
+===================== */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+/* =====================
+   PRODUCT CARD
+===================== */
+.productCard {
+  position: relative;
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid #e7dccb;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.productCard:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.productImage {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* =====================
+   THREE DOT MENU
+===================== */
+.threeDotMenu {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.dotBtn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #6b4f3b;
+  padding: 4px;
+  transition: 0.2s;
+}
+
+.dotBtn:hover {
+  color: #3b2a1c;
+}
+
+/* Dropdown */
+.dropdownMenu {
+  position: absolute;
+  top: 25px;
+  right: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #d8c4af;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.dropdownMenu button {
+  width: 100%;
+  padding: 8px 15px;
+  background: white;
+  border: none;
+  text-align: left;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dropdownMenu button:hover {
+  background: #f3e9df;
+}
+
+/* =====================
+   ADD TO CART BUTTON
+===================== */
+.addBtn {
+  width: 100%;
+  padding: 10px;
+  background: #b08968;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  margin-top: 5px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.addBtn:hover {
+  background: #8d6a53;
+}
+
+/* =====================
+   QUICK ADD CUSTOM ITEM
+===================== */
+.quickAddForm {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quickAddForm input {
+  padding: 8px;
+  border-radius: 8px;
+  border: 2px solid #d6c8b1;
+  transition: 0.2s;
+}
+
+.quickAddForm input:focus {
+  border-color: #b08968;
+}
+
+.quickAddForm button {
+  background: #4b2e20;
   color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+.quickAddForm button:hover {
+  background: #3a2417;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* =====================
+   CART TABLE
+===================== */
+.cartTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cartTable th {
+  text-align: left;
+  padding: 8px;
+  background: #e8dfd3;
+  font-size: 0.85rem;
+}
+
+.cartTable td {
+  padding: 8px;
+  font-size: 0.85rem;
+}
+
+.cartTable input {
+  width: 50px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #bfae97;
+}
+
+/* Remove button */
+.removeBtn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #a0352a;
+  transition: 0.2s;
+}
+
+.removeBtn:hover {
+  color: red;
+}
+
+/* =====================
+   CHECKOUT SECTION
+===================== */
+.checkout {
+  margin-top: 15px;
+  padding-top: 10px;
+  border-top: 1px solid #d7c4b8;
+}
+
+.checkoutBtns button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #6b4f3b;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  transition: 0.2s;
+}
+
+.checkoutBtns button:hover {
+  background: #4b3525;
+}
+
+/* =====================
+   SALES HISTORY
+===================== */
+.salesHistory {
+  margin-top: 20px;
+}
+
+.salesList {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.saleItem {
+  padding: 10px;
+  border-bottom: 1px solid #e6dcd0;
+  font-size: 0.85rem;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer {
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px 0;
+  background: #4b2e20;
+  color: #fff;
+}
+
+/* =====================
+   RESPONSIVE DESIGN
+===================== */
+@media (max-width: 900px) {
+  .main {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+
+  .cartSection {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .productImage {
+    height: 110px;
+  }
+}
+
+@media (max-width: 400px) {
+  .productGrid {
+    grid-template-columns: 1fr;
   }
 }
